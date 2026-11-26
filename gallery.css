@@ -1,0 +1,81 @@
+/* =========================================================
+   Moment Maker Studios — gallery.css
+   Loaded after styles.css on gallery.html only.
+   Sections: header · intro · filters · grid · lightbox · cta · responsive
+   ========================================================= */
+
+/* ---------- HEADER (solid, not over a hero) ---------- */
+.site-header--solid { position: relative; background: var(--charcoal); padding-block: 14px 16px; }
+.page-gallery .primary-nav ul { padding-top: 10px; }
+
+/* ---------- INTRO ---------- */
+.g-intro { background: var(--offwhite); padding-block: clamp(36px, 5vw, 64px) clamp(20px, 2.5vw, 32px); }
+.g-intro h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.08; margin-bottom: 14px; }
+.g-lead { max-width: 520px; font-size: 14px; color: #3b3835; }
+
+/* ---------- FILTERS ---------- */
+.g-body { background: var(--offwhite); padding-bottom: clamp(36px, 4vw, 56px); }
+.g-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: transparent; border: 1px solid var(--line); color: var(--ink); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: 11px 18px; min-height: 44px; border-radius: 999px; transition: background .2s, color .2s, border-color .2s; }
+.chip:hover { border-color: var(--red); color: var(--red); }
+.chip.is-active { background: var(--red); border-color: var(--red); color: #fff; }
+.chip.is-active:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+
+/* ---------- GRID (masonry via CSS columns) ---------- */
+.g-grid { column-count: 3; column-gap: var(--gap); }
+.g-item { display: block; width: 100%; margin: 0 0 var(--gap); padding: 0; border: 0; break-inside: avoid; text-align: left; color: #fff; }
+.g-item[hidden] { display: none; }
+.r-land { aspect-ratio: 3 / 2; }
+.r-port { aspect-ratio: 4 / 5; }
+.r-sq   { aspect-ratio: 1 / 1; }
+.g-item > img { transition: transform .6s ease; }
+.g-item.bw > img { filter: grayscale(1); }
+.g-item::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.62) 100%); opacity: 0; transition: opacity .3s; }
+.g-cap { position: absolute; z-index: 2; left: 14px; bottom: 12px; font-family: var(--font-serif); font-size: 19px; line-height: 1.1; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.g-item:hover > img, .g-item:focus-visible > img { transform: scale(1.05); }
+.g-item:hover::before, .g-item:focus-visible::before,
+.g-item:hover .g-cap, .g-item:focus-visible .g-cap { opacity: 1; transform: none; }
+.g-empty { text-align: center; color: var(--muted); padding: 48px 0; }
+/* touch screens have no hover: show captions always */
+@media (hover: none) {
+  .g-item::before, .g-cap { opacity: 1; transform: none; }
+}
+
+/* ---------- LIGHTBOX additions (base styles live in styles.css) ---------- */
+.lightbox figure { position: relative; }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 64px; display: grid; place-items: center; background: rgba(255,255,255,.08); border: 0; color: #fff; z-index: 2; transition: background .2s; }
+.lb-nav:hover { background: var(--red); }
+.lb-nav svg { width: 22px; height: 30px; }
+.lb-prev { left: 12px; }
+.lb-next { right: 12px; }
+.lb-counter { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 12px; letter-spacing: .1em; color: #bbb; }
+.lb-missing { min-width: min(80vw, 640px); aspect-ratio: 3 / 2; display: grid; place-content: center; text-align: center; background: linear-gradient(135deg, #6b4a32, #2b1c14); color: rgba(255,255,255,.6); font: 600 12px/1.8 var(--font-sans); letter-spacing: .12em; white-space: pre; }
+.lb-missing[hidden], .lightbox img[hidden] { display: none; }
+
+/* ---------- CTA ---------- */
+.g-cta { background: var(--charcoal); color: #fff; padding-block: clamp(32px, 4vw, 52px); }
+.g-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.g-cta h2 { font-family: var(--font-serif); font-size: clamp(24px, 2.6vw, 34px); margin-bottom: 6px; }
+.g-cta p { font-size: 13px; color: #cfcac3; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1023px) {
+  .g-grid { column-count: 2; }
+}
+@media (max-width: 767px) {
+  .site-header--solid { background: var(--charcoal); }          /* override mobile gradient from styles.css */
+  .g-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); padding-bottom: 6px; scrollbar-width: none; }
+  .g-filters::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .g-lead { font-size: 15px; }
+  .g-cap { font-size: 16px; left: 10px; bottom: 8px; }
+  .lb-prev { left: 4px; } .lb-next { right: 4px; }
+  .lb-nav { width: 40px; height: 56px; }
+  .g-cta-inner { flex-direction: column; align-items: stretch; text-align: center; }
+}
+@media (max-width: 479px) {
+  .g-grid { column-count: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-item > img, .g-cap, .g-item::before { transition: none; }
+}

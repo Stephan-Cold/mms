@@ -1,249 +1,399 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Gallery - Moment Maker Studios</title>
-    <meta name="description" content="View our photography portfolio featuring weddings, maternity shoots, birthdays, and traditional ceremonies" />
-    <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/components.css" />
-    <link rel="stylesheet" href="styles/gallery.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Moment Maker Studios, Newcastle KZN</title>
+  <meta name="description" content="Browse recent work from Moment Maker Studios in Newcastle, KwaZulu-Natal: weddings, maternity sessions, kids, matric farewells, traditional ceremonies and portraits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gallery.css">
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html">Moment Maker Studios</a>
-            </div>
-            <div class="nav-menu" id="nav-menu">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="gallery.html" class="nav-link active">Gallery</a>
-                <a href="blog.html" class="nav-link">Blog</a>
-                <a href="index.html#contact" class="nav-link">Contact</a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
+<body class="page-gallery">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- SVG sprite (same icons as index.html) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6.6 3.5 9 3.2l1.6 4-1.7 1.3a11 11 0 0 0 5.6 5.6l1.3-1.7 4 1.6-.3 2.4A2.5 2.5 0 0 1 17 18.5 14.5 14.5 0 0 1 5.5 7 2.5 2.5 0 0 1 6.6 3.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M14.5 3h2.8c.2 2 1.5 3.6 3.7 3.8v2.9c-1.4 0-2.7-.4-3.7-1.1v6.1a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3a2.9 2.9 0 1 0 2.2 2.8z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<!-- ============ HEADER (solid variant) ============ -->
+<header class="site-header site-header--solid" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Moment Maker Studios home">
+      <svg class="brand-icon" aria-hidden="true"><use href="#i-camera"/></svg>
+      <span class="brand-name">MOMENT MAKER</span>
+      <span class="brand-sub">STUDIOS</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html" class="is-active" aria-current="page">Gallery</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a data-whatsapp target="_blank" rel="noopener" href="https://wa.me/27613191038?text=Hi%20Moment%20Maker%20Studios%2C%20I%27d%20like%20to%20book%20a%20shoot.">Contact</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <!-- Gallery Header -->
-    <section class="gallery-header">
-        <div class="container">
-            <h1>Our Portfolio</h1>
-            <p>Explore our collection of captured moments</p>
-        </div>
-    </section>
+<main id="main">
 
-    <!-- CATEGORY HUB (what visitors see first) -->
-    <section class="gallery-categories">
-        <div class="container">
+<!-- ============ PAGE INTRO ============ -->
+<section class="g-intro" aria-labelledby="g-title">
+  <div class="container">
+    <p class="eyebrow eyebrow--line">OUR WORK</p>
+    <h1 id="g-title">The Gallery</h1>
+    <p class="g-lead">A glimpse into the beautiful stories we've had the honour to capture. Filter by occasion, and tap any photo to view it larger.</p>
+  </div>
+</section>
 
-            <!-- Back button (hidden until a category is opened) -->
-            <div class="category-toolbar">
-                <button id="back-to-categories" class="back-btn hidden" type="button" aria-label="Back to all categories">← Back to Categories</button>
-            </div>
+<!-- ============ FILTERS + GRID ============ -->
+<section class="g-body" aria-label="Photo gallery">
+  <div class="container">
 
-            <!-- Visible category tiles -->
-            <div class="category-hub" id="category-hub">
-                <div class="category-grid">
-                    <!-- Studio -->
-                    <button class="category-card" data-category="studio" data-subcategory="christmas-shoot">Christmas Shoot</button>
-                    <button class="category-card" data-category="studio" data-subcategory="kids-birthdays">Kids’ Birthdays</button>
-                    <button class="category-card" data-category="studio" data-subcategory="adult-birthdays">Adult Birthdays</button>
-                    <button class="category-card" data-category="studio" data-subcategory="maternity">Maternity</button>
-                    <button class="category-card" data-category="studio" data-subcategory="casual">Casual</button>
-
-                    <!-- Outdoor -->
-                    <button class="category-card" data-category="outdoor" data-subcategory="weddings">Weddings</button>
-                    <button class="category-card" data-category="outdoor" data-subcategory="matric-dance">Matric Dance</button>
-                    <button class="category-card" data-category="outdoor" data-subcategory="traditional">Traditional Ceremonies</button>
-                    <button class="category-card" data-category="outdoor" data-subcategory="outdoor-birthdays">Outdoor Birthdays</button>
-
-                    <!-- Full outdoor catalogue -->
-                    <button class="category-card" data-category="full-outdoor" data-subcategory="all">Full Outdoor Catalogue</button>
-                </div>
-            </div>
-
-            <!-- LEGACY CONTROLS (kept, but visually hidden) -->
-            <div id="legacy-controls" class="visually-hidden">
-                <div class="category-buttons">
-                    <button class="category-btn active" data-category="studio">STUDIO</button>
-                    <button class="category-btn" data-category="outdoor">OUTDOOR</button>
-                    <button class="category-btn" data-category="full-outdoor">FULL OUTDOOR CATALOGUE</button>
-                </div>
-
-                <!-- Studio Subcategories -->
-                <div class="subcategory-section" id="studio-subcategories">
-                    <div class="subcategory-buttons">
-                        <button class="subcategory-btn active" data-subcategory="kids-birthdays">Kids' Birthdays</button>
-                        <button class="subcategory-btn" data-subcategory="adult-birthdays">Adult Birthdays</button>
-                        <button class="subcategory-btn" data-subcategory="maternity">Maternity</button>
-                        <button class="subcategory-btn" data-subcategory="casual">Casual</button>
-                    </div>
-                </div>
-
-                <!-- Outdoor Subcategories -->
-                <div class="subcategory-section hidden" id="outdoor-subcategories">
-                    <div class="subcategory-buttons">
-                        <button class="subcategory-btn active" data-subcategory="weddings">Weddings</button>
-                        <button class="subcategory-btn" data-subcategory="matric-dance">Matric Dance</button>
-                        <button class="subcategory-btn" data-subcategory="traditional">Traditional Ceremonies</button>
-                        <button class="subcategory-btn" data-subcategory="outdoor-birthdays">Birthdays</button>
-                    </div>
-                </div>
-
-                <!-- Full outdoor -->
-                <div class="subcategory-section hidden" id="full-outdoor-subcategories">
-                    <div class="subcategory-buttons">
-                        <button class="subcategory-btn active" data-subcategory="all">All</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Grid (hidden until a category is chosen) -->
-    <section class="gallery-grid hidden" id="gallery-grid-section">
-        <div class="container">
-            <div class="loading-state" id="loading-state">
-                <div class="loader"></div>
-                <p>Loading gallery...</p>
-            </div>
-            <div class="image-grid" id="image-grid"><!-- Images load dynamically --></div>
-        </div>
-    </section>
-
-    <!-- Book Shoot CTA -->
-    <section class="gallery-cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Love What You See?</h2>
-                <p>Let's create beautiful memories together</p>
-                <button class="cta-button primary" onclick="bookShoot()">Book Your Shoot</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Lightbox Modal -->
-    <div class="lightbox-modal" id="lightbox-modal">
-        <div class="lightbox-content">
-            <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">&times;</button>
-            <img class="lightbox-image" id="lightbox-image" alt="Gallery image" />
-            <div class="lightbox-nav">
-                <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image">&#8249;</button>
-                <button class="lightbox-next" id="lightbox-next" aria-label="Next image">&#8250;</button>
-            </div>
-            <div class="lightbox-counter" id="lightbox-counter"></div>
-        </div>
+    <div class="g-filters" role="group" aria-label="Filter photos by occasion">
+      <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="weddings" aria-pressed="false">Weddings</button>
+      <button type="button" class="chip" data-filter="maternity" aria-pressed="false">Maternity</button>
+      <button type="button" class="chip" data-filter="kids" aria-pressed="false">Birthdays &amp; Kids</button>
+      <button type="button" class="chip" data-filter="matric" aria-pressed="false">Matric Farewells</button>
+      <button type="button" class="chip" data-filter="traditional" aria-pressed="false">Traditional Ceremonies</button>
+      <button type="button" class="chip" data-filter="portraits" aria-pressed="false">Portraits &amp; Family</button>
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Moment Maker Studios</h3>
-                    <p>Capturing your most precious moments with artistry and passion</p>
-                    <div class="social-links">
-                        <a href="https://www.instagram.com/momement_maker_studios__" target="_blank" aria-label="Instagram">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                        <a href="https://www.tiktok.com/@momentmakerstudios?_t=ZM-8wXXOaXUsGk&_r=1" target="_blank" aria-label="TikTok">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                        </a>
-                        <a href="https://www.facebook.com/p/Moment-Maker-Studios-100070628839239" target="_blank" aria-label="Facebook">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <nav>
-                        <a href="index.html">Home</a>
-                        <a href="gallery.html">Gallery</a>
-                        <a href="blog.html">Blog</a>
-                        <a href="index.html#contact">Contact</a>
-                    </nav>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact Info</h4>
-                    <p>33 Allen Street, Newcastle</p>
-                    <p><a href="tel:0613191038">061 319 1038</a></p>
-                    <p><a href="mailto:shepherdmungofa@gmail.com">shepherdmungofa@gmail.com</a></p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Moment Maker Studios. All rights reserved.</p>
-                <p class="designer-credit">Designed by <a href="https://300webdesign.netlify.app/" target="_blank" rel="noopener noreferrer" style="color: #dc2626;">300 Web Design</a></p>
-            </div>
-        </div>
-    </footer>
+    <!--
+      HOW TO EDIT: each tile is one <button class="g-item ...">.
+        data-cat   = weddings | maternity | kids | matric | traditional | portraits
+        data-asset = the file name in assets/images/ (used for the placeholder label)
+        r-land / r-port / r-sq = the tile's shape (3:2, 4:5 or 1:1)
+        bw         = shows the photo in black and white
+      Replace the alt text with a real description of each photo.
+      To add a photo: copy a tile and change the four things above.
+    -->
+    <div class="g-grid" id="g-grid">
+      <button type="button" class="g-item media r-land" data-cat="weddings" data-asset="wedding-ceremony-bride-groom-exchanging-vows-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/wedding-ceremony-bride-groom-exchanging-vows-newcastle-kzn.webp" alt="Wedding couple standing in a golden hillside field" width="900" height="600">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="maternity" data-asset="maternity-photoshoot-pink-ruffle-gown-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-photoshoot-pink-ruffle-gown-newcastle-kzn.webp" alt="Maternity portrait in a red gown" width="800" height="1000">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="portraits" data-asset="adult-studio-portrait-black-dress-spotlight-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/adult-studio-portrait-black-dress-spotlight-newcastle-kzn.webp" alt="Black and white portrait of parents with their newborn" width="900" height="900">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="traditional" data-asset="traditional-ceremony-colourful-group-portrait-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-ceremony-colourful-group-portrait-newcastle-kzn.webp" alt="Traditional ceremony dancers in beaded attire" width="900" height="600">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="kids" data-asset="mother-daughter-birthday-pink-balloon-photoshoot-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/mother-daughter-birthday-pink-balloon-photoshoot-newcastle-kzn.webp" alt="Boy in a teal suit with a red bow tie" width="800" height="1000">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="portraits" data-asset="creative-studio-mirror-reflection-portrait-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/creative-studio-mirror-reflection-portrait-newcastle-kzn.webp" alt="Black and white studio portrait of a smiling woman" width="800" height="1000">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+      <button type="button" class="g-item media r-sq bw" data-cat="weddings" data-asset="outdoor-wedding-couple-embrace-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/outdoor-wedding-couple-embrace-newcastle-kzn.webp" alt="Black and white portrait of a couple embracing" width="900" height="900">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <!-- Tiles below use placeholder file names and generic alt text: replace with your photos -->
+      <button type="button" class="g-item media r-port" data-cat="weddings" data-asset="wedding-bride-pink-bridesmaids-group-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/wedding-bride-pink-bridesmaids-group-newcastle-kzn.webp" alt="Wedding photograph" width="800" height="1000">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="maternity" data-asset="maternity-portrait-turquoise-floral-fabric-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-portrait-turquoise-floral-fabric-newcastle-kzn.webp" alt="Maternity photograph" width="900" height="600">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="kids" data-asset="siblings-first-birthday-peach-balloon-photoshoot-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/siblings-first-birthday-peach-balloon-photoshoot-newcastle-kzn.webp" alt="Birthday and kids photograph" width="900" height="900">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="matric" data-asset="matric-dance-couple-pink-dress-green-suit-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-dance-couple-pink-dress-green-suit-newcastle-kzn.webp" alt="Matric farewell photograph" width="800" height="1000">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="weddings" data-asset="wedding-groom-groomsmen-black-suits-seated-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/wedding-groom-groomsmen-black-suits-seated-newcastle-kzn.webp" alt="Wedding photograph" width="900" height="600">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="traditional" data-asset="traditional-ceremony-mens-group-portrait-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-ceremony-mens-group-portrait-newcastle-kzn.webp" alt="Traditional ceremony photograph" width="800" height="1000">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="matric" data-asset="matric-farewell-white-blazer-sunset-portrait-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-farewell-white-blazer-sunset-portrait-newcastle-kzn.webp" alt="Matric farewell photograph" width="900" height="600">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="maternity" data-asset="maternity-photoshoot-turquoise-gown-pink-balloons-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-photoshoot-turquoise-gown-pink-balloons-newcastle-kzn.webp" alt="Maternity photograph" width="800" height="1000">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="kids" data-asset="first-birthday-minnie-mouse-pink-balloon-photoshoot-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/first-birthday-minnie-mouse-pink-balloon-photoshoot-newcastle-kzn.webp" alt="Birthday and kids photograph" width="900" height="600">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <!-- Tiles below are placeholders to reach 9 photos per category: save each photo in assets/images/ with the file name shown (or change the src) and update the alt text -->
+      <button type="button" class="g-item media r-land" data-cat="weddings" data-asset="traditional-couple-blue-white-attire-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-couple-blue-white-attire-newcastle-kzn.webp" alt="Wedding photograph" width="900" height="600">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="maternity" data-asset="maternity-photoshoot-turquoise-fabric-toss-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-photoshoot-turquoise-fabric-toss-newcastle-kzn.webp" alt="Maternity photograph" width="800" height="1000">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="kids" data-asset="kids-studio-portrait-red-outfit-props-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/kids-studio-portrait-red-outfit-props-newcastle-kzn.webp" alt="Birthday and kids photograph" width="900" height="900">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="matric" data-asset="matric-farewell-couple-pink-gown-black-suit-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-farewell-couple-pink-gown-black-suit-newcastle-kzn.webp" alt="Matric farewell photograph" width="800" height="1000">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="traditional" data-asset="traditional-wedding-bridal-party-blue-yellow-attire-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-wedding-bridal-party-blue-yellow-attire-newcastle-kzn.webp" alt="Traditional ceremony photograph" width="900" height="600">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="portraits" data-asset="solo-studio-portrait-circular-backdrop-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/solo-studio-portrait-circular-backdrop-newcastle-kzn.webp" alt="Portrait or family photograph" width="900" height="900">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="weddings" data-asset="bridal-portrait-long-train-garden-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/bridal-portrait-long-train-garden-newcastle-kzn.webp" alt="Wedding photograph" width="800" height="1000">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="maternity" data-asset="maternity-photoshoot-pink-gown-balloon-backdrop-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-photoshoot-pink-gown-balloon-backdrop-newcastle-kzn.webp" alt="Maternity photograph" width="900" height="600">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="kids" data-asset="kids-sixth-birthday-blue-balloon-photoshoot-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/kids-sixth-birthday-blue-balloon-photoshoot-newcastle-kzn.webp" alt="Birthday and kids photograph" width="800" height="1000">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="matric" data-asset="matric-farewell-couple-luxury-car-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-farewell-couple-luxury-car-newcastle-kzn.webp" alt="Matric farewell photograph" width="900" height="900">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="traditional" data-asset="traditional-womens-attire-group-portrait-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-womens-attire-group-portrait-newcastle-kzn.webp" alt="Traditional ceremony photograph" width="800" height="1000">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="portraits" data-asset="adult-studio-portrait-brown-dress-bouquet-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/adult-studio-portrait-brown-dress-bouquet-newcastle-kzn.webp" alt="Portrait or family photograph" width="900" height="600">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="weddings" data-asset="outdoor-traditional-couple-blue-attire-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/outdoor-traditional-couple-blue-attire-newcastle-kzn.webp" alt="Wedding photograph" width="900" height="900">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="maternity" data-asset="maternity-photoshoot-fuchsia-gown-spotlight-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-photoshoot-fuchsia-gown-spotlight-newcastle-kzn.webp" alt="Maternity photograph" width="800" height="1000">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="kids" data-asset="second-birthday-hello-kitty-toy-car-photoshoot-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/second-birthday-hello-kitty-toy-car-photoshoot-newcastle-kzn.webp" alt="Birthday and kids photograph" width="900" height="600">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="matric" data-asset="matric-farewell-couple-grey-gown-black-suit-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-farewell-couple-grey-gown-black-suit-newcastle-kzn.webp" alt="Matric farewell photograph" width="800" height="1000">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="traditional" data-asset="traditional-outdoor-portrait-blue-parasol-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-outdoor-portrait-blue-parasol-newcastle-kzn.webp" alt="Traditional ceremony photograph" width="900" height="900">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="portraits" data-asset="studio-portrait-red-dress-stool-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/studio-portrait-red-dress-stool-newcastle-kzn.webp" alt="Portrait or family photograph" width="800" height="1000">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="weddings" data-asset="wedding-groom-groomsmen-garden-group-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/wedding-groom-groomsmen-garden-group-newcastle-kzn.webp" alt="Wedding photograph" width="900" height="600">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="maternity" data-asset="maternity-portrait-black-dress-wooden-stool-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-portrait-black-dress-wooden-stool-newcastle-kzn.webp" alt="Maternity photograph" width="900" height="900">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="kids" data-asset="kids-football-themed-studio-photoshoot-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/kids-football-themed-studio-photoshoot-newcastle-kzn.webp" alt="Birthday and kids photograph" width="800" height="1000">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="matric" data-asset="matric-farewell-blue-gown-car-portrait-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-farewell-blue-gown-car-portrait-newcastle-kzn.webp" alt="Matric farewell photograph" width="900" height="600">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="traditional" data-asset="traditional-bridal-portrait-red-attire-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-bridal-portrait-red-attire-newcastle-kzn.webp" alt="Traditional ceremony photograph" width="800" height="1000">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="portraits" data-asset="casual-studio-portrait-red-outfit-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/casual-studio-portrait-red-outfit-newcastle-kzn.webp" alt="Portrait or family photograph" width="900" height="900">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="weddings" data-asset="outdoor-bride-portrait-white-wedding-gown-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/outdoor-bride-portrait-white-wedding-gown-newcastle-kzn.webp" alt="Wedding photograph" width="800" height="1000">
+        <span class="g-cap">Weddings</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="maternity" data-asset="maternity-photoshoot-turquoise-gown-spotlight-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-photoshoot-turquoise-gown-spotlight-newcastle-kzn.webp" alt="Maternity photograph" width="900" height="600">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="kids" data-asset="kids-birthday-white-toy-car-gold-balloons-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/kids-birthday-white-toy-car-gold-balloons-newcastle-kzn.webp" alt="Birthday and kids photograph" width="900" height="900">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="matric" data-asset="matric-farewell-red-gown-couple-kneeling-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-farewell-red-gown-couple-kneeling-newcastle-kzn.webp" alt="Matric farewell photograph" width="800" height="1000">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="traditional" data-asset="traditional-wedding-bridal-party-blue-attire-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-wedding-bridal-party-blue-attire-newcastle-kzn.webp" alt="Traditional ceremony photograph" width="900" height="600">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="portraits" data-asset="creative-studio-portrait-floral-frame-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/creative-studio-portrait-floral-frame-newcastle-kzn.webp" alt="Portrait or family photograph" width="800" height="1000">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="maternity" data-asset="maternity-photoshoot-pink-flowing-gown-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/maternity-photoshoot-pink-flowing-gown-newcastle-kzn.webp" alt="Maternity photograph" width="900" height="900">
+        <span class="g-cap">Maternity</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="kids" data-asset="father-daughter-first-birthday-pink-balloons-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/father-daughter-first-birthday-pink-balloons-newcastle-kzn.webp" alt="Birthday and kids photograph" width="800" height="1000">
+        <span class="g-cap">Birthdays &amp; Kids</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="matric" data-asset="matric-farewell-preparation-white-robe-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-farewell-preparation-white-robe-newcastle-kzn.webp" alt="Matric farewell photograph" width="900" height="600">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="traditional" data-asset="traditional-wedding-bridal-party-neutral-attire-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-wedding-bridal-party-neutral-attire-newcastle-kzn.webp" alt="Traditional ceremony photograph" width="900" height="900">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="portraits" data-asset="couple-studio-portrait-matching-brown-outfits-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/couple-studio-portrait-matching-brown-outfits-newcastle-kzn.webp" alt="Portrait or family photograph" width="800" height="1000">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+      <button type="button" class="g-item media r-land" data-cat="matric" data-asset="matric-dance-blue-evening-gown-outdoor-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/matric-dance-blue-evening-gown-outdoor-newcastle-kzn.webp" alt="Matric farewell photograph" width="900" height="600">
+        <span class="g-cap">Matric Farewells</span>
+      </button>
+      <button type="button" class="g-item media r-port" data-cat="traditional" data-asset="traditional-celebration-women-orange-attire-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/traditional-celebration-women-orange-attire-newcastle-kzn.webp" alt="Traditional ceremony photograph" width="800" height="1000">
+        <span class="g-cap">Traditional Ceremonies</span>
+      </button>
+      <button type="button" class="g-item media r-sq" data-cat="portraits" data-asset="adult-studio-portrait-burgundy-outfit-seated-newcastle-kzn.webp">
+        <img loading="lazy" src="assets/images/adult-studio-portrait-burgundy-outfit-seated-newcastle-kzn.webp" alt="Portrait or family photograph" width="900" height="900">
+        <span class="g-cap">Portraits &amp; Family</span>
+      </button>
+    </div>
 
-    <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/27613191038" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-        <svg class="whatsapp-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488z"/>
-        </svg>
-    </a>
+    <p class="g-empty" id="g-empty" hidden>No photos in this category yet.</p>
+  </div>
+</section>
 
-    <!-- Scripts -->
-    <script src="scripts/main.js"></script>
-    <script src="scripts/navigation.js"></script>
-    <script src="scripts/gallery.js"></script>
+<!-- ============ CLOSING CTA ============ -->
+<section class="g-cta" aria-labelledby="g-cta-title">
+  <div class="container g-cta-inner">
+    <div>
+      <h2 id="g-cta-title">Your Story Deserves to Be Remembered</h2>
+      <p>Let's create timeless images you'll treasure forever.</p>
+    </div>
+    <a data-whatsapp target="_blank" rel="noopener" class="btn btn--red" href="https://wa.me/27613191038?text=Hi%20Moment%20Maker%20Studios%2C%20I%27d%20like%20to%20book%20a%20shoot.">BOOK YOUR SHOOT</a>
+  </div>
+</section>
 
-    <!-- Tiny glue script: shows tiles first, triggers your existing hidden buttons -->
-    <script>
-        (function () {
-            const hub = document.getElementById('category-hub');
-            const gridSection = document.getElementById('gallery-grid-section');
-            const backBtn = document.getElementById('back-to-categories');
+</main>
 
-            // Start: show hub only
-            document.addEventListener('DOMContentLoaded', () => {
-                hub.classList.remove('hidden');
-                gridSection.classList.add('hidden');
-                backBtn.classList.add('hidden');
-            });
+<!-- ============ FOOTER (same as home) ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="f-brand">
+      <a class="brand brand--footer" href="index.html" aria-label="Moment Maker Studios home">
+        <svg class="brand-icon" aria-hidden="true"><use href="#i-camera"/></svg>
+        <span class="brand-name">MOMENT MAKER</span>
+        <span class="brand-sub">STUDIOS</span>
+      </a>
+      <p>Capturing your most precious moments with heart, passion and purpose.</p>
+      <p class="script" aria-hidden="true">We don't just take pictures.<br>We tell your story.</p>
+    </div>
+    <nav aria-label="Quick links">
+      <h3>QUICK LINKS</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a data-whatsapp target="_blank" rel="noopener" href="https://wa.me/27613191038?text=Hi%20Moment%20Maker%20Studios%2C%20I%27d%20like%20to%20book%20a%20shoot.">Contact</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Services">
+      <h3>OUR SERVICES</h3>
+      <ul>
+        <li><a href="gallery.html#weddings">Wedding Photography</a></li>
+        <li><a href="gallery.html#maternity">Maternity Sessions</a></li>
+        <li><a href="gallery.html#kids">Birthdays &amp; Kids</a></li>
+        <li><a href="gallery.html#matric">Matric Farewells</a></li>
+        <li><a href="gallery.html#traditional">Traditional Ceremonies</a></li>
+        <li><a href="gallery.html#portraits">Portraits &amp; Family</a></li>
+      </ul>
+    </nav>
+    <div class="f-contact">
+      <h3>GET IN TOUCH</h3>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+27613191038">061 319 1038</a></li>
+        <li><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:shepherdmungofa@gmail.com">shepherdmungofa@gmail.com</a></li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span>42 Allen Street, Newcastle, 2940<br>KwaZulu-Natal, South Africa</span></li>
+      </ul>
+      <h4>FOLLOW US</h4>
+      <div class="social">
+        <a href="#" data-placeholder="Instagram" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href="#" data-placeholder="TikTok" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+        <a href="#" data-placeholder="Facebook" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2024 Moment Maker Studios. All Rights Reserved.</p>
+    <p class="designer-credit">Designed by <a href="https://300technologies.netlify.app/" target="_blank" rel="noopener noreferrer">300 Technologies</a></p>
+  </div>
+</footer>
 
-            // Click a tile → simulate clicks on the hidden legacy buttons so gallery.js keeps working
-            document.querySelectorAll('.category-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const cat = card.dataset.category;
-                    const sub = card.dataset.subcategory;
+<!-- Lightbox with previous / next -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button type="button" class="lb-close" aria-label="Close image viewer">×</button>
+  <button type="button" class="lb-nav lb-prev" aria-label="Previous photo"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+  <figure>
+    <img alt="" src="">
+    <div class="lb-missing" hidden></div>
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="lb-nav lb-next" aria-label="Next photo"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+  <p class="lb-counter" aria-live="polite"></p>
+</div>
 
-                    // 1) Activate top-level category
-                    const catBtn = document.querySelector(`.category-btn[data-category="${cat}"]`);
-                    catBtn && catBtn.click();
+<div class="toast" role="status" aria-live="polite" hidden></div>
 
-                    // 2) Activate subcategory within that category section
-                    const subBtn = document.querySelector(`#${cat}-subcategories .subcategory-btn[data-subcategory="${sub}"]`);
-                    subBtn && subBtn.click();
+<a class="wa-float" href="https://wa.me/27613191038?text=Hi%20Moment%20Maker%20Studios%2C%20I%27d%20like%20to%20book%20a%20shoot." data-whatsapp target="_blank" rel="noopener" aria-label="Chat with Moment Maker Studios on WhatsApp"><svg aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
 
-                    // 3) Reveal gallery grid; hide hub; show back
-                    hub.classList.add('hidden');
-                    gridSection.classList.remove('hidden');
-                    backBtn.classList.remove('hidden');
-
-                    // Scroll to grid
-                    const bar = document.querySelector('.gallery-categories');
-                    const offset = (bar?.offsetTop || 0) - 60;
-                    window.scrollTo({ top: Math.max(offset, 0), behavior: 'smooth' });
-                });
-            });
-
-            // Back to category hub
-            backBtn.addEventListener('click', () => {
-                hub.classList.remove('hidden');
-                gridSection.classList.add('hidden');
-                backBtn.classList.add('hidden');
-                window.scrollTo({ top: document.querySelector('.gallery-header').offsetTop, behavior: 'smooth' });
-            });
-        })();
-    </script>
+<script src="config.js"></script>
+<script src="gallery.js"></script>
 </body>
 </html>
